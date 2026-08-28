@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>HR & Payroll System</title>
+</head>
+
+<body>
+
+    <nav>
+
+    <a href="{% url 'employee_list' %}">
+        Employees
+    </a>
+
+    {% if user.is_authenticated %}
+
+        <span>
+            Logged in as:
+            {{ user.username }}
+        </span>
+
+        <a href="{% url 'logout' %}">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a href="{% url 'login' %}">
+            Login
+        </a>
+
+    {% endif %}
+
+    <a href="{% url 'dashboard' %}">
+    Dashboard
+</a>
+
+</nav>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>

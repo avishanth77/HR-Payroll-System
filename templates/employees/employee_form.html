@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>
+    {% if employee %}
+        Edit Employee
+    {% else %}
+        Add Employee
+    {% endif %}
+</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+   <button type="submit">
+
+    {% if employee %}
+        Update Employee
+    {% else %}
+        Save Employee
+    {% endif %}
+
+</button>
+
+</form>
+
+<a href="{% url 'employee_list' %}">
+    Cancel
+</a>
+<script>
+
+    const departmentField =
+        document.getElementById("id_department");
+
+    const designationField =
+        document.getElementById("id_designation");
+
+
+    departmentField.addEventListener(
+        "change",
+        function () {
+
+            const departmentId =
+                this.value;
+
+            designationField.innerHTML =
+                '<option value="">---------</option>';
+
+
+            if (!departmentId) {
+                return;
+            }
+
+
+            fetch(
+                "{% url 'designation_by_department' %}?department_id="
+                + departmentId
+            )
+            .then(response => response.json())
+            .then(data => {
+
+                data.forEach(function (designation) {
+
+                    const option =
+                        document.createElement("option");
+
+                    option.value =
+                        designation.id;
+
+                    option.textContent =
+                        designation.name;
+
+                    designationField.appendChild(
+                        option
+                    );
+
+                });
+
+            });
+
+        }
+    );
+
+</script>
+{% endblock %}

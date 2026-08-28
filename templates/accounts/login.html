@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Login</h1>
+
+{% if error %}
+
+    <p>
+        {{ error }}
+    </p>
+
+{% endif %}
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <div>
+        <label for="username">
+            Username
+        </label>
+
+        <input
+            type="text"
+            id="username"
+            name="username"
+            required
+        >
+    </div>
+
+    <br>
+
+    <div>
+        <label for="password">
+            Password
+        </label>
+
+        <input
+            type="password"
+            id="password"
+            name="password"
+            required
+        >
+    </div>
+
+    <br>
+
+    <button type="submit">
+        Login
+    </button>
+
+</form>
+
+{% endblock %}

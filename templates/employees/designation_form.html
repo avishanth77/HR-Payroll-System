@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>
+
+    {% if designation %}
+        Edit Designation
+    {% else %}
+        Add Designation
+    {% endif %}
+
+</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+
+        {% if designation %}
+            Update Designation
+        {% else %}
+            Save Designation
+        {% endif %}
+
+    </button>
+
+</form>
+
+<a href="{% url 'designation_list' %}">
+    Cancel
+</a>
+
+{% endblock %}

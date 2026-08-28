@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Deactivate Employee</h1>
+
+<p>
+    Are you sure you want to deactivate:
+</p>
+
+<p>
+    <strong>
+        {{ employee.employee_id }}
+        -
+        {{ employee.first_name }}
+        {{ employee.last_name }}
+    </strong>
+</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <button type="submit">
+        Yes, Deactivate
+    </button>
+
+</form>
+
+<a href="{% url 'employee_detail' employee.pk %}">
+    Cancel
+</a>
+
+{% endblock %}

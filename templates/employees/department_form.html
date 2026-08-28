@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>
+
+    {% if department %}
+        Edit Department
+    {% else %}
+        Add Department
+    {% endif %}
+
+</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+
+        {% if department %}
+            Update Department
+        {% else %}
+            Save Department
+        {% endif %}
+
+    </button>
+
+</form>
+
+<a href="{% url 'department_list' %}">
+    Cancel
+</a>
+
+{% endblock %}
